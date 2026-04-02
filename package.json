@@ -10,7 +10,7 @@
     "dev": "concurrently -n web,api -c cyan,green \"npm run dev -w apps/web\" \"npm run dev -w apps/server\"",
     "build": "npm run build -w apps/web && npm run build -w apps/server",
     "start": "npm run start -w apps/server",
-    "render-build": "npm run build",
+    "render-build": "npm run install && npm run build",
     "render-start": "npm run start -w apps/server"
   },
   "devDependencies": {
