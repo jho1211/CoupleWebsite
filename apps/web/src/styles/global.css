@@ -1,0 +1,16 @@
+:root {
+  --bg-1: #f4ecff;
+  --bg-2: #eadbff;
+  --bg-3: #d8b9ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 10% 10%, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+  min-height: 100vh;
+}
