@@ -11,6 +11,7 @@ import {
   Box
 } from "@mui/material";
 import { loginBig2, createGame } from "../lib/api";
+import AppNavbar from "./AppNavbar";
 
 export default function Big2Login() {
   const [passcode, setPasscode] = useState("");
@@ -56,60 +57,64 @@ export default function Big2Login() {
   };
 
   return (
-    <Container maxWidth="sm" sx={{ mt: 10 }}>
-      <Paper
-        sx={{
-          p: 4,
-          backgroundImage: "linear-gradient(135deg, #e6d7ff 0%, #d2afff 100%)",
-          borderRadius: 2
-        }}
-      >
-        <Stack spacing={3}>
-          <Box sx={{ textAlign: "center" }}>
-            <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>
-              🎴 Big 2
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              Enter your passcode to continue
-            </Typography>
-          </Box>
+    <Box sx={{ pb: 4 }}>
+      <AppNavbar />
 
-          {error && <Alert severity="error">{error}</Alert>}
+      <Container maxWidth="sm" sx={{ mt: 6 }}>
+        <Paper
+          sx={{
+            p: 4,
+            backgroundImage: "linear-gradient(135deg, #e6d7ff 0%, #d2afff 100%)",
+            borderRadius: 2
+          }}
+        >
+          <Stack spacing={3}>
+            <Box sx={{ textAlign: "center" }}>
+              <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>
+                🎴 Big 2
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Enter your passcode to continue
+              </Typography>
+            </Box>
 
-          <TextField
-            type="password"
-            placeholder="Enter passcode"
-            value={passcode}
-            onChange={(e) => setPasscode(e.target.value)}
-            onKeyPress={handleKeyPress}
-            disabled={isLoading}
-            fullWidth
-            variant="outlined"
-            size="small"
-          />
+            {error && <Alert severity="error">{error}</Alert>}
 
-          <Button
-            variant="contained"
-            onClick={handleLogin}
-            disabled={isLoading || passcode.length === 0}
-            fullWidth
-            sx={{
-              py: 1.5,
-              fontSize: "1rem",
-              textTransform: "none"
-            }}
-          >
-            {isLoading ? (
-              <>
-                <CircularProgress size={20} sx={{ mr: 1 }} />
-                Logging in...
-              </>
-            ) : (
-              "Login"
-            )}
-          </Button>
-        </Stack>
-      </Paper>
-    </Container>
+            <TextField
+              type="password"
+              placeholder="Enter passcode"
+              value={passcode}
+              onChange={(e) => setPasscode(e.target.value)}
+              onKeyPress={handleKeyPress}
+              disabled={isLoading}
+              fullWidth
+              variant="outlined"
+              size="small"
+            />
+
+            <Button
+              variant="contained"
+              onClick={handleLogin}
+              disabled={isLoading || passcode.length === 0}
+              fullWidth
+              sx={{
+                py: 1.5,
+                fontSize: "1rem",
+                textTransform: "none"
+              }}
+            >
+              {isLoading ? (
+                <>
+                  <CircularProgress size={20} sx={{ mr: 1 }} />
+                  Logging in...
+                </>
+              ) : (
+                "Login"
+              )}
+            </Button>
+          </Stack>
+        </Paper>
+      </Container>
+    </Box>
   );
 }

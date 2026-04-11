@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { Alert, AppBar, Box, Button, Container, Dialog, DialogActions, DialogContent, DialogTitle, LinearProgress, Stack, TextField, Toolbar, Typography } from "@mui/material";
+import { Alert, Box, Button, Container, Dialog, DialogActions, DialogContent, DialogTitle, LinearProgress, Stack, TextField, Typography } from "@mui/material";
 import AddLocationAltIcon from "@mui/icons-material/AddLocationAlt";
 import { addRestaurant, deleteRestaurant, fetchRestaurants, searchRestaurantByName, updateRestaurant } from "../lib/api";
+import AppNavbar from "./AppNavbar";
 import MapboxMap from "./MapboxMap";
 import RestaurantCard from "./RestaurantCard";
 import AddRestaurantModal from "./AddRestaurantModal";
@@ -219,17 +220,15 @@ export default function FoodApp() {
 
   return (
     <Box sx={{ pb: 6 }}>
-      <AppBar position="sticky" color="transparent" elevation={0} sx={{ backdropFilter: "blur(8px)" }}>
-        <Toolbar sx={{ display: "flex", justifyContent: "center" }}>
-          <Typography variant="h4" sx={{ fontWeight: 800, textAlign: "center" }}>
-            Helen and Jeff's Foodie Era
-          </Typography>
-        </Toolbar>
-      </AppBar>
+      <AppNavbar />
 
       {isSaving && <LinearProgress />}
 
       <Container maxWidth="sm" sx={{ pt: 2 }}>
+        <Typography variant="h4" sx={{ fontWeight: 800, textAlign: "center", mb: 2 }}>
+          Helen and Jeff's Foodie Era
+        </Typography>
+
         {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
         <Box sx={{ borderRadius: 4, mb: 2, overflow: "hidden" }}>

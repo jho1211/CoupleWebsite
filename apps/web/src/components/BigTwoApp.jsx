@@ -10,6 +10,7 @@ import {
   Paper,
 } from "@mui/material";
 import { fetchGame, submitMove, logoutBig2 } from "../lib/api";
+import AppNavbar from "./AppNavbar";
 
 const cardImageModules = import.meta.glob("../imgs/cards/*.png", {
   eager: true,
@@ -159,94 +160,109 @@ export default function BigTwoApp({ gameId, currentPlayer }) {
 
   if (isLoading) {
     return (
-      <Container
-        maxWidth="sm"
-        sx={{ display: "flex", justifyContent: "center", mt: 4 }}
-      >
-        <CircularProgress />
-      </Container>
+      <Box sx={{ pb: 4 }}>
+        <AppNavbar />
+        <Container
+          maxWidth="sm"
+          sx={{ display: "flex", justifyContent: "center", mt: 4 }}
+        >
+          <CircularProgress />
+        </Container>
+      </Box>
     );
   }
 
   if (error && !game) {
     return (
-      <Container maxWidth="sm" sx={{ mt: 2 }}>
-        <Alert severity="error">{error}</Alert>
-        <Button onClick={handleLogout} sx={{ mt: 2 }}>
-          Back to Login
-        </Button>
-      </Container>
+      <Box sx={{ pb: 4 }}>
+        <AppNavbar />
+        <Container maxWidth="sm" sx={{ mt: 2 }}>
+          <Alert severity="error">{error}</Alert>
+          <Button onClick={handleLogout} sx={{ mt: 2 }}>
+            Back to Login
+          </Button>
+        </Container>
+      </Box>
     );
   }
 
   if (!game) {
     return (
-      <Container maxWidth="sm" sx={{ mt: 2 }}>
-        <Alert severity="warning">Game not found</Alert>
-        <Button onClick={handleLogout} sx={{ mt: 2 }}>
-          Back to Login
-        </Button>
-      </Container>
+      <Box sx={{ pb: 4 }}>
+        <AppNavbar />
+        <Container maxWidth="sm" sx={{ mt: 2 }}>
+          <Alert severity="warning">Game not found</Alert>
+          <Button onClick={handleLogout} sx={{ mt: 2 }}>
+            Back to Login
+          </Button>
+        </Container>
+      </Box>
     );
   }
 
   // Show waiting screen if game hasn't started
   if (game.status === "waiting") {
     return (
-      <Container maxWidth="sm" sx={{ mt: 10 }}>
-        <Paper
-          sx={{
-            p: 4,
-            textAlign: "center",
-            backgroundImage: "linear-gradient(135deg, #e6d7ff 0%, #e1c4ff 100%)"
-          }}
-        >
-          <Stack spacing={3}>
-            <Typography variant="h5" sx={{ fontWeight: 700 }}>
-              🎴 Game Created
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              Waiting for opponent to join...
-            </Typography>
-            <CircularProgress sx={{ mx: "auto" }} />
-            <Typography variant="caption" color="text.secondary">
-              Game ID: {resolvedGameId}
-            </Typography>
-            <Button
-              variant="outlined"
-              onClick={handleLogout}
-              fullWidth
-            >
-              Logout
-            </Button>
-          </Stack>
-        </Paper>
-      </Container>
+      <Box sx={{ pb: 4 }}>
+        <AppNavbar />
+        <Container maxWidth="sm" sx={{ mt: 6 }}>
+          <Paper
+            sx={{
+              p: 4,
+              textAlign: "center",
+              backgroundImage: "linear-gradient(135deg, #e6d7ff 0%, #e1c4ff 100%)"
+            }}
+          >
+            <Stack spacing={3}>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                🎴 Game Created
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Waiting for opponent to join...
+              </Typography>
+              <CircularProgress sx={{ mx: "auto" }} />
+              <Typography variant="caption" color="text.secondary">
+                Game ID: {resolvedGameId}
+              </Typography>
+              <Button
+                variant="outlined"
+                onClick={handleLogout}
+                fullWidth
+              >
+                Logout
+              </Button>
+            </Stack>
+          </Paper>
+        </Container>
+      </Box>
     );
   }
 
   // Show winner screen if game is finished
   if (game.status === "finished") {
     return (
-      <Container maxWidth="sm" sx={{ mt: 10 }}>
-        <Paper sx={{ p: 4, textAlign: "center" }}>
-          <Stack spacing={3}>
-            <Typography variant="h4" sx={{ fontWeight: 700 }}>
-              🎉 Game Over!
-            </Typography>
-            <Typography variant="h6">
-              {game.winner === resolvedCurrentPlayer ? "You Won! 🏆" : `${game.players.find(p => p.id === game.winner)?.name} Won`}
-            </Typography>
-            <Button
-              variant="contained"
-              onClick={handleLogout}
-              fullWidth
-            >
-              Return to Login
-            </Button>
-          </Stack>
-        </Paper>
-      </Container>
+      <Box sx={{ pb: 4 }}>
+        <AppNavbar />
+        <Container maxWidth="sm" sx={{ mt: 6 }}>
+          <Paper sx={{ p: 4, textAlign: "center" }}>
+            <Stack spacing={3}>
+              <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                🎉 Game Over!
+              </Typography>
+              <Typography variant="h6">
+                {game.winner === resolvedCurrentPlayer ? "You Won! 🏆" : `${game.players.find(p => p.id === game.winner)?.name} Won`}
+              </Typography>
+              <Button
+                variant="contained"
+                onClick={handleLogout}
+                fullWidth
+              >
+                Return to Login
+              </Button>
+            </Stack>
+          </Paper>
+        </Container>
+      </Box>
     );
   }
 
@@ -255,20 +271,22 @@ export default function BigTwoApp({ gameId, currentPlayer }) {
   const myPlayer = game.players.find((p) => p.id === resolvedCurrentPlayer);
 
   return (
-    <Container maxWidth="sm" sx={{ mt: 2, mb: 4 }}>
-      {syncWarning && (
-        <Alert severity="info" sx={{ mb: 2 }}>
-          Game state synced from server.
-        </Alert>
-      )}
+    <Box sx={{ pb: 4 }}>
+      <AppNavbar />
+      <Container maxWidth="sm" sx={{ mt: 2, mb: 4 }}>
+        {syncWarning && (
+          <Alert severity="info" sx={{ mb: 2 }}>
+            Game state synced from server.
+          </Alert>
+        )}
 
-      {error && (
-        <Alert severity="error" sx={{ mb: 2 }}>
-          {error}
-        </Alert>
-      )}
+        {error && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            {error}
+          </Alert>
+        )}
 
-      <Stack spacing={2}>
+        <Stack spacing={2}>
         {/* Game Header */}
         <Paper
           sx={{
@@ -466,7 +484,8 @@ export default function BigTwoApp({ gameId, currentPlayer }) {
         ) : (
           <Alert severity="info">Waiting for {opponent?.name}'s turn...</Alert>
         )}
-      </Stack>
-    </Container>
+        </Stack>
+      </Container>
+    </Box>
   );
 }
