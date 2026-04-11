@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import session from "express-session";
 import path from "path";
 import { existsSync } from "fs";
 import { fileURLToPath } from "url";
@@ -7,6 +8,8 @@ import { env } from "./config/env.js";
 import { connectMongo } from "./config/db.js";
 import { restaurantsRouter } from "./routes/restaurants.js";
 import { addressLookupRouter } from "./routes/addressLookup.js";
+import { big2AuthRouter } from "./routes/big2Auth.js";
+import { big2GamesRouter } from "./routes/big2Games.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -14,8 +17,36 @@ const webDistPath = path.resolve(__dirname, "../../web/dist");
 
 const app = express();
 
-app.use(cors());
+// Configure CORS to allow credentials
+app.use(
+  cors({
+    origin: [
+      "http://localhost:3000",
+      "http://localhost:4321",
+      "http://127.0.0.1:3000",
+      "http://127.0.0.1:4321"
+    ],
+    credentials: true,
+    methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type"]
+  })
+);
 app.use(express.json());
+
+// Session configuration for Big 2
+app.use(
+  session({
+    secret: env.sessionSecret,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: false, // Set to true in production with HTTPS
+      httpOnly: true,
+      sameSite: "lax", // Allow cross-site session cookies for same-scheme requests
+      maxAge: env.sessionMaxAge
+    }
+  })
+);
 
 app.get("/health", (_req, res) => {
   res.json({ ok: true });
@@ -23,6 +54,8 @@ app.get("/health", (_req, res) => {
 
 app.use("/api/restaurants", restaurantsRouter);
 app.use("/api/address-lookup", addressLookupRouter);
+app.use("/api/big2/auth", big2AuthRouter);
+app.use("/api/big2/games", big2GamesRouter);
 
 if (existsSync(webDistPath)) {
   app.use(express.static(webDistPath));
