@@ -409,7 +409,10 @@ export default function BigTwoApp({ gameId, currentPlayer }) {
                 return (
                   <Box
                     key={`${card.rank}${card.suit}`}
-                    onClick={() => toggleCardSelection(card)}
+                    onClick={() => {
+                      if (!isMyTurn) return;
+                      toggleCardSelection(card);
+                    }}
                     sx={{
                       width: { xs: 56, sm: 66 },
                       height: { xs: 84, sm: 98 },
@@ -428,11 +431,13 @@ export default function BigTwoApp({ gameId, currentPlayer }) {
                       cursor: isMyTurn ? "pointer" : "default",
                       transition: "all 0.2s",
                       opacity: isMyTurn ? 1 : 0.6,
-                      ml: i === 0 ? 0 : { xs: -3.25, sm: -2.5 },
+                      // Keep a slight fan effect while improving tap targets on mobile.
+                      ml: i === 0 ? 0 : { xs: -1.5, sm: -2 },
                       zIndex: isSelected ? 100 + i : i,
                       mt: isSelected ? -1.5 : 0,
                       flexShrink: 0,
                       mr: i === arr.length - 1 ? 0.5 : 0,
+                      touchAction: "manipulation",
                       "&:hover": isMyTurn
                         ? {
                             transform: "translateY(-4px)",
