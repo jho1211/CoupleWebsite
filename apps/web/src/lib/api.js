@@ -113,3 +113,73 @@ export async function joinGame(gameId) {
   if (!response.ok) throw new Error(data.error || "Failed to join game");
   return data;
 }
+
+// Scattegories API wrappers
+export async function createScattegoriesGame() {
+  const response = await fetch(`${API_BASE}/api/scattegories/games`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({}),
+    credentials: "include"
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Failed to create scattegories game");
+  return data;
+}
+
+export async function fetchScattegoriesGame(gameId) {
+  const response = await fetch(`${API_BASE}/api/scattegories/games/${gameId}`, {
+    credentials: "include"
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Failed to load scattegories game");
+  return data;
+}
+
+export async function saveScattegoriesGame(gameId, payload) {
+  const response = await fetch(`${API_BASE}/api/scattegories/games/${gameId}/save`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    credentials: "include"
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Failed to save game");
+  return data;
+}
+
+export async function submitScattegoriesAnswers(gameId, payload) {
+  const response = await fetch(`${API_BASE}/api/scattegories/games/${gameId}/submit`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    credentials: "include"
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Failed to submit answers");
+  return data;
+}
+
+export async function resetScattegoriesGame(gameId) {
+  const response = await fetch(`${API_BASE}/api/scattegories/games/${gameId}/reset`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({}),
+    credentials: "include"
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Failed to reset game");
+  return data;
+}
+
+export async function verifyScattegoriesAnswer(gameId, answer) {
+  const response = await fetch(`${API_BASE}/api/scattegories/games/${gameId}/verify`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ answer }),
+    credentials: "include"
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Failed to verify answer");
+  return data;
+}

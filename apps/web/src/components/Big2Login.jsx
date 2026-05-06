@@ -8,13 +8,16 @@ import {
   Paper,
   Typography,
   CircularProgress,
-  Box
+  Box,
+  ToggleButtonGroup,
+  ToggleButton
 } from "@mui/material";
-import { loginBig2, createGame } from "../lib/api";
+import { loginBig2, createGame, createScattegoriesGame } from "../lib/api";
 import AppNavbar from "./AppNavbar";
 
 export default function Big2Login() {
   const [passcode, setPasscode] = useState("");
+  const [selectedGame, setSelectedGame] = useState("big2");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -32,7 +35,10 @@ export default function Big2Login() {
       }
 
       console.log("Creating game...");
-      const game = await createGame();
+      const game =
+        selectedGame === "scattegories"
+          ? await createScattegoriesGame()
+          : await createGame();
       console.log("Game response:", game);
 
       if (!game || !game._id) {
@@ -40,7 +46,8 @@ export default function Big2Login() {
       }
 
       // Redirect to game with gameId and playerId
-      const redirectUrl = `/big2?gameId=${game._id}&playerId=${user.userId}`;
+      const route = selectedGame === "scattegories" ? "scattegories" : "big2";
+      const redirectUrl = `/${route}?gameId=${game._id}&playerId=${user.userId}`;
       console.log("Redirecting to:", redirectUrl);
       window.location.href = redirectUrl;
     } catch (err) {
@@ -71,12 +78,24 @@ export default function Big2Login() {
           <Stack spacing={3}>
             <Box sx={{ textAlign: "center" }}>
               <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>
-                🎴 Big 2
+                {selectedGame === "scattegories" ? "📝 Scattegories" : "🎴 Big 2"}
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                Enter your passcode to continue
+                Select a lobby and enter your passcode
               </Typography>
             </Box>
+
+            <ToggleButtonGroup
+              value={selectedGame}
+              exclusive
+              onChange={(_e, value) => {
+                if (value) setSelectedGame(value);
+              }}
+              fullWidth
+            >
+              <ToggleButton value="big2">Big 2</ToggleButton>
+              <ToggleButton value="scattegories">Scattegories</ToggleButton>
+            </ToggleButtonGroup>
 
             {error && <Alert severity="error">{error}</Alert>}
 

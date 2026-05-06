@@ -12,7 +12,7 @@ export default function AppNavbar() {
             Restaurants
           </Button>
           <Button color="inherit" href="/login" variant="text">
-            Big 2
+            Games
           </Button>
         </Stack>
       </Toolbar>

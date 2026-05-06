@@ -10,6 +10,7 @@ import { restaurantsRouter } from "./routes/restaurants.js";
 import { addressLookupRouter } from "./routes/addressLookup.js";
 import { big2AuthRouter } from "./routes/big2Auth.js";
 import { big2GamesRouter } from "./routes/big2Games.js";
+import { scattegoriesGamesRouter } from "./routes/scattegoriesGames.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -56,6 +57,8 @@ app.use("/api/restaurants", restaurantsRouter);
 app.use("/api/address-lookup", addressLookupRouter);
 app.use("/api/big2/auth", big2AuthRouter);
 app.use("/api/big2/games", big2GamesRouter);
+app.use("/api/scattegories/auth", big2AuthRouter);
+app.use("/api/scattegories/games", scattegoriesGamesRouter);
 
 if (existsSync(webDistPath)) {
   app.use(express.static(webDistPath));
